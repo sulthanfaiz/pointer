@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan simulasi pointer</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: gray;
+        }
+
+        .card {
+            width: 420px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none; 
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>data mahasiswa</h2>
+        <input type="text" id="nama" placeholder="nama">
+        <input type="text" id="nim" placeholder="nim">
+        <input type="text" id="jurusan" placeholder="jurusan">
+        <input type="text" id="umur" placeholder="umur">
+        <input type="text" id="alamat" placeholder="alamat">
+        <button onclick="buatObjeck()">buat objeck</button>
+        <button onclick="ubahRefrensi()">ubah lewat refrensi</button>
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        let mahasiswa1; // akan menyimpan object utama
+        let mahasiswaRef; // akan menyimpan refrensi object
+
+        // fungsi untuk membuat objeck mahasiswa
+        function buatObjeck() {
+            mahasiswa1 = {
+                nama: document.getElementById('nama').value,
+                nim : document.getElementById('nim').value,
+                jurusan: document.getElementById('jurusan').value,
+                umur: document.getElementById('umur').value,
+                alamat: document.getElementById('alamat').value
+            };
+
+            mahasiswaRef = mahasiswa1; // refrensi menunjuk ke objeck utama
+
+            tampilkan();
+        }
+
+        // fungsi untuk mengubah data lewat refrensi
+        function ubahRefrensi() {
+            if (mahasiswaRef) {
+                mahasiswaRef.nama = mahasiswaRef.nama + " (update)";
+                tampilkan();
+            }
+        }
+
+        // fungsi untuk menampilkan data mahasiswa
+        function tampilkan() {
+            document.getElementById("output").innerText =
+            " mahasiswa 1:" + JSON.stringify(mahasiswa1, null, 2) + "\n" +
+            " mahasiswa Ref:" + JSON.stringify(mahasiswaRef, null, 2);
+        }
+    </script>
+</body>
+</html>
